@@ -1,0 +1,244 @@
+\section{Hardness Results for Forbidden Subgraph Problems}
+
+In this section, we show that a broad class of problems — namely, forbidden subgraph problems-is \textsc{W[1]}-hard in our framework.
+
+Let $\mathcal{F}$ be a (finite or infinite) family of undirected graphs. The problem \FSP$(\mathcal{F})$ asks whether there exists a vertex set whose removal eliminates all subgraphs isomorphic to any graph in $\mathcal{F}$. A graph satisfying this property is called $\mathcal{F}$-free. More formally, we define the problem as follows.
+
+\begin{framed}
+\noindent \textbf{Problem:} \FSP$(\mathcal{F})$
+
+\noindent \textbf{Input:} An undirected graph $G = (V, E)$ and an integer $k \in \mathbb{N}$.
+
+\noindent \textbf{Parameter:} $k$.
+
+\noindent \textbf{Output:} Does there exist a vertex set $S \subseteq V$ with $|S| \le k$ such that the graph $G - S$ contains no subgraph isomorphic to any graph in $\mathcal{F}$?
+\end{framed}
+
+From now on, we assume that $\mathcal{F}$ contains only connected graphs. This assumption is natural, as many parameterized problems can be represented as a \FSP{} problem with a forbidden family having this property. Moreover, this assumption simplifies the arguments, since a graph is $\mathcal{F}$-free if and only if all of its connected components are $\mathcal{F}$-free.
+
+In addition, we assume that $\mathcal{F}$ does not contain the single-vertex graph, as in this case the problem becomes trivial.
+
+Below, we formally define the local search version of this problem, \IFSP.
+
+\begin{framed}
+\noindent \textbf{Problem:} \IFSP$(\mathcal{F})$
+
+\noindent \textbf{Input:} An undirected graph $G = (V, E)$, a positive integer $k$, and a subset of vertices $\mathcal{P} \subseteq V$.
+
+\noindent \textbf{Parameter:} $k$.
+
+\noindent \textbf{Output:} Find a vertex set $S^* \subseteq V$ such that $G[S^*]$ is $\mathcal{F}$-free and $|S^*| \ge |S|$ for every set $S$ such that $G[S]$ is $\mathcal{F}$-free and $|S \triangle \mathcal{P}| \le k$.
+\end{framed}
+
+We now describe the technique that will be used extensively in this chapter to show that \IFSP$(\mathcal{F})$ is hard for some families $\mathcal{F}$. We first demonstrate it in an abstract setting and then present special cases.
+
+Consider a graph $H \in \mathcal{F}$ and two vertices of this graph $a,b \in V(H)$. The graph $H$, as well as $a$ and $b$, will be chosen in a special way that satisfies the constraints described later below. We will reduce \IS to \IFSP$(\mathcal{F})$. This reduction works as follows: given an \IS instance $(G = (V, E), k)$, we construct an \IFSP$(\mathcal{F})$ instance $(G', \mathcal{P}, k')$. In this construction, for each edge $xy \in E$, we introduce a new gadget $H_{xy}$ that is isomorphic to $H$. In $H_{xy}$, all vertices are new, except for $x$ and $y$. These vertices play the role of $a$ and $b$ in $H$. We define the promise set $\mathcal{P}$ as all new vertices, that is:
+\[
+\mathcal{P} = \bigcup_{xy \in E} \left(V(H_{xy}) \setminus \{x,y\}\right).
+\]
+We also set the parameter $k' = k$. For a visual reference, see Figure~\ref{fig:abstract}.
+
+\input{figures/abstract}
+
+To show that the reduction works, we will show that \IFSP$(\mathcal{F})$ finds a solution with the property $|S| \geq |\mathcal{P}| + k$ if and only if $G$ contains an independent set of size $k$. 
+
+For one direction, consider an independent set $X$ with $|X| = k$ in the original graph, and let $S = X \cup \mathcal{P}$. It is clear that $|S| \ge |\mathcal{P}| + k$ and $|S\triangle\mathcal{P}|\leq k$. We would like to show that $G'[S]$ is $\mathcal{F}$-free. Observe that any connected component of $G'[S]$ is a graph of the form $H_{xy} \setminus \{x\}$ for some vertex $y$ and all of its neighbors $x$, joined along a vertex. More precisely, these graphs are isomorphic to $H \setminus \{a\}$ or $H \setminus \{b\}$, and are joined at $a$ or $b$, depending on the structure. Such a join is called a 1-sum of graphs. If $H$ and $a,b$ are chosen so that any such 1-sum is $\mathcal{F}$-free, then this direction of the reduction holds. However, the choice of $H,a,b$ is problem-specific, and showing that the resulting graph is $\mathcal{F}$-free is a technical detail that will be shown separately.
+
+For the second direction, we will consider the following lemma:
+
+\begin{lemma}
+\label{lem:fsp-reduction}
+Let $G = (V, E)$ be a simple graph and let $H$ be a forbidden graph. Consider the graph $G'$ constructed as follows: for every edge $xy \in E$, construct one or more graphs $H_{xy}^i$ isomorphic to $H$, where $x$ and $y$ play the roles of two vertices of $H$, and all other vertices are newly introduced. The construction may introduce multiple such copies for the same edge $xy$, but at least one copy is added for every edge. Let the set of all newly introduced vertices be denoted by $\mathcal{P}$. We will show that if $S$ is a set such that $|S| \ge |\mathcal{P}| + k$ and $G'[S]$ is $H$-free, then there exists an independent set of size $k$ in the original graph $G$.
+\end{lemma}
+
+\begin{proof}
+Let $X = S \cap V(G)$ and $D = \mathcal{P} \setminus S$. The set $S$ is obtained from $\mathcal{P}$ by adding all vertices of $X$ and deleting all vertices of $D$. Hence $|S| = |\mathcal{P}| - |D| + |X|$.
+
+For every edge $xy \in E(G[X])$, one of the corresponding gadget $H_{xy}$ cannot be fully preserved. Therefore, at least one internal vertex is missing, so $|D| \ge |E(G[X])|$. Hence,
+\[
+|S| = |\mathcal{P}| - |D| + |X| \le |\mathcal{P}| - |E(G[X])| + |X|.
+\]
+
+Let $\alpha(Q)$ denote the size of a maximum independent set of a graph $Q$. For any graph, it is true that $\alpha(Q) \ge |V(Q)| - |E(Q)|$. Therefore,
+\[
+\alpha(G) \ge \alpha(G[X]) \ge |X| - |E(G[X])| \ge |S| - |\mathcal{P}| \ge k.
+\]
+Thus, $G$ has an independent set of size $k$.
+\end{proof}
+
+Note that since $G'[S]$ is $\mathcal{F}$-free, it must be $H$-free. This fact, together with Lemma~\ref{lem:fsp-reduction}, yields the second direction.
+
+Now we will show a series of lemmas that will lead to our main theorem.
+
+\begin{lemma}
+\label{lem:tree-fsp-reduction}
+Let $\mathcal{F}$ be a forbidden family that contains at least one tree. Then there exists a parameterized reduction from \IS to \IFSP$(\mathcal{F})$.
+\end{lemma}
+
+\begin{proof}
+Let $T \in \mathcal{F}$ be a tree with the minimum number of vertices. Since $\mathcal{F}$ does not contain the single-vertex graph, $T$ has at least two vertices. Let $v$ be an arbitrary leaf of $T$, and let $u$ be its neighbor. Define $T' := T - v$, and call $u$ the \emph{main vertex} of $T'$. By minimality of $T$, we have $T' \notin \mathcal{F}$.
+
+Let $G = (V, E)$ be an instance of \IS. We construct a graph $G'$ as follows. For each vertex $x \in V$, we attach a copy $T_x$ of $T'$ by identifying its \emph{main vertex} with $x$. Let $\mathcal{P}$ consist of all vertices in $\bigcup_{x \in V} (V(T_x) \setminus \{x\})$. We keep all edges of $G$ and add all edges of the attached copies $T_x$. An example of this reduction is shown in Figure~\ref{fig:tree-construction}.
+
+We will show that \IFSP$(\mathcal{F})$ finds a solution with the property $|S| \geq |\mathcal{P}| + k$ if and only if $G$ contains an independent set of size $k$. First, let $X \subseteq V$ be an independent set in $G$ with $|X| = k$, and define $S := X \cup \mathcal{P}$. It is clear that $|S| \ge |\mathcal{P}| + k$ and $|S \triangle \mathcal{P}| \leq k$. We claim that $G'[S]$ is $\mathcal{F}$-free. Observe that every connected component of $G'[S]$ is obtained from a tree $T'$ by possibly deleting some vertices from $V \setminus X$. Since $X$ is an independent set, there are no edges between vertices of $X$, and hence no additional edges are introduced between different copies of $T_x$. In particular, each connected component of $G'[S]$ is a tree and has strictly fewer edges than $T$.
+
+Therefore, no subgraph of any connected component of $G'[S]$ can be isomorphic to any graph in $\mathcal{F}$, since any such graph would either contain a cycle or have at least as many edges as $T$. This is impossible by the construction and the independence of $X$. Hence, $G'[S]$ is $\mathcal{F}$-free.
+
+Conversely, let $S^*$ be a feasible solution to \IFSP$(\mathcal{F})$ with $|S^*| \geq |\mathcal{P}| + k$. We claim that there exists a feasible solution $S'$ such that $\mathcal{P} \subseteq S'$ and $|S'| \ge |S^*|$. To see this, observe that for any vertex $w \in \mathcal{P} \setminus S^*$, we can remove the corresponding main vertex (if it is present) and add $w$ instead, without creating a forbidden subgraph. Repeating this process yields a solution $S'$ with the desired properties.
+
+Now assume $\mathcal{P} \subseteq S^*$, and define $X := S^* \setminus \mathcal{P}$. Then $|X| \ge k$. We claim that $X$ is an independent set in $G$. Suppose, for contradiction, that there exist adjacent vertices $x, y \in X$. Then the subgraph induced by $T_x \cup \{y\}$ contains a copy of $T$, contradicting the feasibility of $S^*$ (since $G'[S^*]$ must be $\mathcal{F}$-free). Therefore, $X$ is an independent set of size at least $k$, completing the reduction.
+\end{proof}
+
+\input{figures/tree}
+
+In the following lemma, we will discuss unicyclic graphs. We say that a graph is \emph{unicyclic} if the removal of some edge makes it a tree.
+
+\begin{lemma}
+\label{lem:unicycle-fsp-reduction}
+Let $\mathcal{F}$ be a forbidden family that contains at least one unicyclic graph and does not contain any tree. Then there exists a parameterized reduction from \IS to \IFSP$(\mathcal{F})$.
+\end{lemma}
+
+\begin{proof}
+Let $C \in \mathcal{F}$ be a unicyclic graph with the minimum number of vertices. Let $e = \{a,b\}$ be an edge of $C$ whose removal makes $C$ a tree (such an edge exists by definition of unicyclic graphs). 
+
+Let $G = (V,E)$ be an instance of \IS. We construct a graph $G'$ as follows. For every edge $\{x,y\} \in E$, we add a copy $C_{x,y}$ of $C$ and identify the vertices $a$ and $b$ with $x$ and $y$, respectively. Let $\mathcal{P}$ consist of all newly introduced vertices, that is,
+\[
+\mathcal{P} = \bigcup_{\{x,y\} \in E} \big( V(C_{x,y}) \setminus \{x,y\} \big).
+\]
+
+We will again show that \IFSP$(\mathcal{F})$ admits a solution with the property $|S| \geq |\mathcal{P}| + k$ if and only if $G$ contains an independent set of size $k$.
+
+First, let $X \subseteq V$ be an independent set in $G$ with $|X| = k$, and define $S := X \cup \mathcal{P}$. Clearly, $|S| \geq |\mathcal{P}| + k$ and $|S \triangle \mathcal{P}| \leq k$. We claim that $G'[S]$ is $\mathcal{F}$-free. Indeed, since $X$ is independent, for every edge $\{x,y\} \in E$, at least one of $x,y$ does not belong to $X$. Therefore, in $G'[S]$, each gadget $C_{x,y}$ is missing at least one of its attachment vertices, and thus cannot contain a cycle. Consequently, every connected component of $G'[S]$ is a 1-sum of trees, and therefore is a tree. Since $\mathcal{F}$ contains no trees, it follows that $G'[S]$ is $\mathcal{F}$-free.
+
+Conversely, let $S^*$ be a feasible solution to \IFSP$(\mathcal{F})$ with $|S^*| \geq |\mathcal{P}| + k$. Since $G[S^*]$ is $C$-free, Lemma~\ref{lem:fsp-reduction} ensures that $G$ has an independent set of size at least $k$, completing the reduction.
+\end{proof}
+
+In the following lemma, we introduce the definitions that we will need. We define a \emph{cut vertex} of $H$ to be a vertex whose removal splits the graph into two or more connected components. The connected components obtained after removing a cut vertex are called \emph{cut components}. 
+
+\begin{lemma}
+\label{lem:1-fsp-reduction}
+Let $\mathcal{F}$ be a forbidden family consisting of a single connected graph $H$. Then there exists a parameterized reduction from \IS to \IFSP$(\mathcal{F})$.
+\end{lemma}
+
+\begin{proof}
+
+We prove the lemma by establishing the following claims.
+
+\begin{claims}
+    \label{1-cut-vertex}
+    If $H$ does not contain a cut vertex, then there is a parameterized reduction from \IS\ to \IFSP$(\mathcal{F})$.
+\end{claims}
+
+\begin{proof}
+    Let $a$ and $b$ be arbitrary adjacent vertices of $H$. Let $G=(V,E)$ be an instance of \IS. We construct a graph $G'$ as follows. For every edge $\{x,y\}\in E$, we add a copy $H_{x,y}$ of $H$ and identify the vertices corresponding to $a$ and $b$ with $x$ and $y$, respectively. Let $\mathcal{P}$ consist of all newly introduced vertices, that is,
+    \[
+    \mathcal{P}
+    =
+    \bigcup_{\{x,y\}\in E}
+    \bigl(V(H_{x,y})\setminus\{x,y\}\bigr).
+    \]
+
+    For each graph $H_{x,y}$, define $H_x^y$ as the graph obtained from $H_{x,y}$ by deleting the vertex $y$. We call $x$ the \emph{main vertex} of $H_x^y$. Similarly, define $H_y^x$.
+
+    We will again show that \IFSP$(\mathcal{F})$ admits a solution $S$ with $|S| \geq |\mathcal{P}| + k$ if and only if $G$ contains an independent set of size $k$.
+
+    First, let $X \subseteq V$ be an independent set in $G$ with $|X| = k$, and define $S := X \cup \mathcal{P}$. It is clear that $|S| \geq |\mathcal{P}| + k$ and $|S \triangle \mathcal{P}| \leq k$. We claim that $G'[S]$ is $H$-free.
+
+    Since $X$ is an independent set, every connected component of $G'[S]$ consists of graphs $H_x^y$ joined at a common main vertex $x$, one for each neighbor $y$ of $x$ in $G$. Assume, for contradiction, that some connected component associated with a vertex $x$ contains a subgraph $H'$ isomorphic to $H$. Observe that $H'$ must contain vertices from at least two distinct gadgets, say from $H_x^{y_1}\setminus\{x\}$ and $H_x^{y_2}\setminus\{x\}$, since a single gadget together with the main vertex does not contain enough vertices to form a copy of $H$. Hence, $H'$ must contain $x$.
+
+    Furthermore, deleting $x$ disconnects the vertices coming from different gadgets. Therefore, $x$ is a cut vertex of $H'$. Since $H'\cong H$, this implies that $H$ contains a cut vertex, contradicting the assumption. Hence $G'[S]$ is $H$-free.
+
+    Conversely, let $S^*$ be a feasible solution to \IFSP$(\mathcal{F})$ with $|S^*| \geq |\mathcal{P}| + k$. Since $G[S^*]$ is $H$-free, Lemma~\ref{lem:fsp-reduction} ensures that $G$ has an independent set of size at least $k$, completing the reduction.
+\end{proof}
+
+\begin{claims}
+    If $H$ contains a cut vertex, then there is a parameterized reduction from \IS\ to \IFSP$(\mathcal{F})$.
+\end{claims}
+
+\begin{proof}
+    Let $c$ be a cut vertex of $H$ whose removal yields connected components $H^1,\ldots,H^\ell$.
+
+    Choose $c$ such that, among all cut vertices of $H$, the smallest cut component obtained after removing $c$ has minimum possible size. Without loss of generality, let $H^1$ be this smallest component. Let $d \in V(H^1)$ be a vertex adjacent to $c$.
+    
+    Let $G=(V,E)$ be an instance of \IS. We construct a graph $G'$ as follows (see Figure~\ref{fig:single-cutvertex}).
+    
+    For every vertex $v \in V$, create copies $H_v^2,\ldots,H_v^\ell$ of the components $H^2,\ldots,H^\ell$, and connect every vertex in each copy that was adjacent to $c$ in $H$ directly to $v$. Thus, $v$ plays the role of the cut vertex $c$.
+    
+    For every edge $\{x,y\} \in E$, create a copy of $H^1$. Identify the vertex corresponding to $d$ with $y$ and connect every vertex that was adjacent to $c$ in $H$ to $x$. Denote the resulting graph by $H_x^y$. Symmetrically, construct $H_y^x$.
+    
+    Let $\mathcal{P}$ be the set of all newly introduced vertices.
+
+    First, let $X \subseteq V$ be an independent set in $G$ with $|X| = k$, and define $S := X \cup \mathcal{P}$. It is clear that $|S| \geq |\mathcal{P}| + k$ and $|S \triangle \mathcal{P}| \leq k$. We claim that $G'[S]$ is $H$-free.
+
+    Since $X$ is an independent set, every connected component of $G'[S]$ consists of graphs
+    $H_x^{y}$, $H_y^{x}$, $H_x^2$, $H_x^3$,  ... $H_x^\ell$ joined at a common vertex corresponding to some $x\in X$ and its neighbors $y$.
+
+    Assume, for contradiction, that some connected component contains a subgraph $H'$ isomorphic to $H$. Since no individual gadget has enough vertices to contain a copy of $H$, the subgraph $H'$ must contain vertices from at least two different gadgets. Consequently, it must contain the central vertex $x$, and therefore $x$ is a cut vertex of $H'$.
+
+    Observe that $H'$ cannot contain vertices from any gadget $H_x^y$ or $H_y^x$. Indeed, if it did, then after removing $x$, one of the resulting cut components would be contained in a copy of $H^1$. Since the vertex corresponding to $d$ is identified with $y$ and $y \notin S$, this cut component would be a proper subgraph of $H^1$, and therefore strictly smaller than $H^1$. This contradicts the choice of $c$ and $H^1$.
+
+    Hence $H'$ may only use vertices from $x,\ H_x^2,\ldots,H_x^\ell$. However, these vertices do not induce a graph isomorphic to $H$, since they contain strictly fewer vertices than $H$. This contradiction shows that $G'[S]$ is $H$-free.
+
+    Conversely, let $S^*$ be a feasible solution to \IFSP$(\mathcal{F})$ with $|S^*| \geq |\mathcal{P}| + k$. Observe that, for every edge $xy \in E$, the gadgets $H_{x}^y$, $H_{x}^2$, $H_{x}^3$, $\ldots$, $H_{x}^\ell$, together with the vertices $x$ and $y$, form a graph isomorphic to $H$. Thus, the graph $G'$ is constructed so that, for each edge $xy \in E$, two copies of $H$ are introduced, with $x$ and $y$ playing different roles in these copies. Therefore, Lemma~\ref{lem:fsp-reduction} implies that $G$ contains an independent set of size at least $k$, completing the reduction.
+\end{proof}
+
+Both claims prove the lemma.
+
+\end{proof}
+
+\input{figures/cut-vertex}
+
+
+\begin{lemma}
+\label{lem:bipartite-fsp-reduction}
+Let $\mathcal{F}$ be a forbidden family that contains a biclique whose smaller side has size greater than $2$, and contains no other bipartite graph. Then there exists a parameterized reduction from \IS to \IFSP$(\mathcal{F})$.
+\end{lemma}
+
+\begin{proof}
+
+Let $K\in \mathcal{F}$ be a biclique with parts $L$ and $R$. We arbitrarily choose representative vertices $l \in L$ and $r \in R$ respectively.
+
+Let $G = (V,E)$ be an instance of \IS. We construct a graph $G'$ as follows. For every edge $\{x,y\} \in E$, we add a copy $K_{xy} = (L_{xy}, R_{xy}, E_{xy})$ of $K$ and identify the vertices $l$ and $r$ with $x$ and $y$, respectively. Let $\mathcal{P}$ consist of all newly introduced vertices, that is,
+\[
+\mathcal{P} = \bigcup_{\{x,y\} \in E} \big( V(K_{xy}) \setminus \{x,y\} \big).
+\]
+
+We will again show that $G$ contains an independent set of size $k$ if and only if \IFSP$(\mathcal{F})$ admits a solution $S$ satisfying $|S| \geq |\mathcal{P}| + k$.
+
+First, let $X \subseteq V$ be an independent set in $G$ with $|X| = k$, and define $S := X \cup \mathcal{P}$. It is clear that $|S| \geq |\mathcal{P}| + k$ and $|S \triangle \mathcal{P}| \leq k$. We claim that $G'[S]$ is bipartite. Define a bipartition $(A,B)$ as follows. Place all vertices of $X$ into $A$. For each edge $\{x,y\} \in E$ with corresponding gadget $K_{xy} = (L_{xy}, R_{xy}, E_{xy})$, where $x$ and $y$ are identified with representatives of $L_{xy}$ and $R_{xy}$, respectively, note that since $X$ is independent, at most one of $x,y$ belongs to $X$. If $x \in X$, place all vertices of $L_{xy}$ into $A$ and all vertices of $R_{xy} \setminus \{y\}$ into $B$; if $y \in X$, place all vertices of $R_{xy}$ into $A$ and all vertices of $L_{xy} \setminus \{x\}$ into $B$; otherwise, place $L_{xy}$ into $A$ and $R_{xy}$ into $B$. This assignment is consistent since any $v \in X$ is always placed in $A$ across all gadgets it participates in. Moreover, there are no edges inside $X$, and every remaining edge lies within some gadget and goes between $L_{xy}$ and $R_{xy}$, which are placed on opposite sides. Hence $G'[S]$ is bipartite.
+
+Since $\mathcal{F}$ contains exactly one bipartite graph, namely $K$, it follows that the only possible forbidden subgraph that could appear in $G'[S]$ is an isomorphic copy of $K$. We show that this cannot happen.
+
+\begin{claims}
+The graph $G'[S]$ contains no subgraph isomorphic to $K$.
+\end{claims}
+
+\begin{proof}
+Suppose, for contradiction, that there exists a subgraph $K'$ isomorphic to $K$, with parts $L'$ and $R'$ corresponding to $L$ and $R$, respectively. First observe that $K'$ must contain a vertex of $X$. Indeed, if it does not, then $K'$ is entirely contained in $G'[\mathcal{P}]$. However, every connected component of $G'[\mathcal{P}]$ is obtained from a copy of $K$ by deleting the two identified endpoints, and therefore has at most $|L|+|R|-2$ vertices. Consequently, no connected component of $G'[\mathcal{P}]$ can be isomorphic to $K$.
+
+Choose a vertex $v \in V(K')$ and, without loss of generality, assume that $v \in L'$. We now define the \emph{left-sets} of $v$. For an edge $e=\{v,u\}\in E$, consider the corresponding gadget $K_e$. If in $K_e$ the vertex $v$ is identified with the representative vertex on the right side of the biclique, then we say that $L_e\setminus\{u\}$ is a \emph{left-set} of $v$ (induced by $e$). The \emph{right-sets} of $v$ are defined analogously.
+
+Equivalently, the left and right sets of $v$ are precisely the sets of neighbors of $v$ inside the gadgets corresponding to edges incident to $v$.
+
+Since $X$ is an independent set, no original vertex of $G$ other than $v$ can belong to $R'$. Hence every vertex of $R'$ belongs to one of these left or right sets of $v$. Since every vertex of $R'$ is adjacent to $v$, it follows that $R'$ is contained in the union of these sets. We claim that $R'$ must in fact be contained entirely within a single such set. Suppose otherwise that there exist two distinct sets $S_1$ and $S_2$ containing vertices of $R'$. Since different gadgets intersect only in $v$, every vertex of $S_1$ and every vertex of $S_2$ have no common neighbor other than $v$. However, in the biclique $K'$, every pair of vertices of $R'$ must have the same neighborhood $L'$. Since $|L'|=|L|>2$, there exists a vertex of $L'\setminus\{v\}$ adjacent to all vertices of $R'$, contradiction. Therefore $R'$ is contained in a single left or right set.
+
+If $|L|\le |R|$, then every left or right set has size at most $|R|-1$, and therefore cannot contain all of $R'$, since $|R'|=|R|$. Hence this case is impossible.
+
+Thus $|L|>|R|$. In this case, $R'$ must be contained in a left set. However, every vertex of a left set has degree at most $|R|$ in $G'[S]$, while every vertex of $R'$ has degree $|L|$ in $K'$. Since $|L|>|R|$, this is impossible, giving the final contradiction.
+\end{proof}
+
+Conversely, let $S^*$ be a feasible solution to \IFSP$(\mathcal{F})$ with $|S^*| \geq |\mathcal{P}| + k$. Since $G[S^*]$ is $K$-free, Lemma~\ref{lem:fsp-reduction} ensures that $G$ has an independent set of size at least $k$, completing the reduction.
+\end{proof}
+
+By combining Lemmas~\ref{lem:1-fsp-reduction}, \ref{lem:bipartite-fsp-reduction}, \ref{lem:tree-fsp-reduction}, and \ref{lem:unicycle-fsp-reduction}, together with Lemma~\ref{lem:is-hardness}, we obtain the following theorem.
+
+\begin{theorem}[Restatement of Theorem~\ref{thm:fsp}]
+Let $\mathcal{F}$ be a family of connected graphs that does not contain the single-vertex graph. If at least one of the following holds:
+\begin{enumerate}
+\item $|\mathcal{F}| = 1$;
+\item $\mathcal{F}$ contains a tree;
+\item $\mathcal{F}$ contains a unicyclic graph;
+\item $\mathcal{F}$ consists of a single biclique and contains no other bipartite graph,
+\end{enumerate}
+then \IFSP$(\mathcal{F})$ is \textsc{W[1]}-hard.
+\end{theorem}

@@ -1,0 +1,235 @@
+\section{Hardness Results for Multiway Cut and Multicut Variants}
+
+\subsection{Hardness of the Edge Version}
+
+First, we establish the \textsc{W[1]}-hardness of \IEDGEMULTICUT. Consider a graph $G = (V, E)$ and a set of cut requests $\mathcal{R} = \{(s_1, t_1), \dots, (s_n, t_n)\}$, where $s_i \neq t_i$ for all $i$. We say a set of edges $S \subseteq E$ is a \textit{multicut} if its removal from $G$ separates every pair $(s_i, t_i) \in \mathcal{R}$. Conversely, the set of edges $E \setminus S$ is referred to as a \textit{multiuncut}. We formally define the problem below:
+
+\begin{framed}
+\noindent \textbf{Problem:} \IEDGEMULTICUT.
+
+\noindent \textbf{Input:} An undirected graph $G = (V, E)$, a set of cut requests $\mathcal{R} = \{(s_1, t_1), \dots, (s_n, t_n)\}$, a positive integer $k \in \mathbb{N}$, and a subset of edges $\mathcal{P} \subseteq E$.
+
+\noindent \textbf{Parameter:} $k$.
+
+\noindent \textbf{Output:} Find a multiuncut $S^*$ such that $|S^*| \ge |S|$ for every multiuncut $S$ satisfying $|S \triangle \mathcal{P}| \le k$.
+\end{framed}
+
+Our hardness reduction is based on a reduction from the \IS problem. In \IS, an \emph{independent set} is a set of pairwise non-adjacent vertices.
+
+\begin{framed}
+\noindent \textbf{Problem:} \IS.
+
+\noindent \textbf{Input:} An undirected simple graph $G = (V, E)$ and an integer $k \in \mathbb{N}$.
+
+\noindent \textbf{Parameter:} $k$.
+
+\noindent \textbf{Output:} An independent set $S \subseteq V$ such that $|S| \ge k$.
+\end{framed}
+
+It is a well-established result in the field of parameterized complexity that \IS is \textsc{W[1]}-hard.
+
+\begin{lemma}[\cite{cygan2015parameterized}]
+    \label{lem:is-hardness}
+    \IS is \textsc{W[1]}-hard.
+\end{lemma}
+
+We now describe a construction that transforms any instance of \IS into an instance of \IEDGEMULTICUT while preserving the parameter $k$.
+
+\begin{lemma}
+    \label{lem:iedgemulticut_reduction}
+    There exists a parameterized reduction from \IS to \IEDGEMULTICUT.
+\end{lemma}
+
+\begin{proof}
+    Consider the following reduction from an \IS instance $(G=(V, E), k)$ to an \IEDGEMULTICUT instance $(G'=(V', E'), \mathcal{R}, k, \mathcal{P})$:
+    \begin{itemize}
+        \item For every vertex $v \in V$, we introduce an edge $vy$ in $E'$, where $y$ is a designated central vertex in $G'$.
+        \item For every edge $e = uv \in E$, we introduce vertices $u_e, v_e$ and edges $v_e v$ and $u_e u$ into $E'$ and $\mathcal{P}$ with multiplicity two. Finally, we add the cut request $(v_e, u_e)$ to $\mathcal{R}$.
+    \end{itemize}
+    The construction is illustrated in Figure~\ref{fig:edge-multicut-gadget}.
+
+    Suppose there exists an independent set $X \subseteq V$ of size $|X| = k$ in $G$. Let $Y = \{vy \mid v \in X\}$. We claim that $S = \mathcal{P} \cup Y$ is a multiuncut set. If there were a path between a pair $(v_e, u_e) \in \mathcal{R}$ in the graph $G'[S]$, it would require both $vy$ and $uy$ to be in $S$. This implies $u, v \in X$, which contradicts the assumption that $X$ is an independent set. Furthermore, $|\mathcal{P} \triangle S| = |Y| = |X| = k$.
+
+    Conversely, assume there exists a multiuncut set $S$ satisfying the promise. We first establish the following claim to simplify the structure of the solution:
+
+    \begin{claims}
+        If $S$ is a multiuncut set, we can obtain a new multiuncut set $S^*$ such that $\mathcal{P} \subseteq S^*$ and $|S^*| \ge |S|$.
+    \end{claims}
+    \begin{proof}
+        Suppose there exists an edge $vv_e \in \mathcal{P}$ such that $vv_e \notin S$. If adding $vv_e$ to $S$ maintains feasibility, we simply add it. If not, a path is created between $v_e$ and $u_e$. To break this path, we remove the edge $vy$ from $S$. Since the edge $vv_e$ has a weight (multiplicity) of 2 in $\mathcal{P}$, adding it back while removing $vy$ (weight 1) results in a net increase in the size of the uncut set $S$.
+    \end{proof}
+
+    Now, let $Y = S^* \smallsetminus \mathcal{P}$. We observe that the set $X = \{v \in V \mid vy \in Y\}$ is an independent set. If it were not, there would exist an edge $uv \in E$ such that $u, v \in X$. This would imply $uy, vy \in S^*$. Since $\mathcal{P} \subseteq S^*$, there would exist a path $v_e \to v \to y \to u \to u_e$ in $G'[S^*]$, contradicting the assumption that $S^*$ is a feasible multiuncut set.
+\end{proof}
+
+\input{figures/edgemulticut}
+
+
+We now consider \MULTIWAYCUT. We show that the strict version of this problem is \textsc{W[1]}-hard via a reduction from \CLQ, a well-known \textsc{W[1]}-hard problem. The \CLQ problem asks whether a given graph contains a clique of size $k$.
+
+\begin{framed}
+\noindent \textbf{Problem:} \CLQ.
+
+\noindent \textbf{Input:} An undirected simple graph $G = (V, E)$ and an integer $k \in \mathbb{N}$.
+
+\noindent \textbf{Parameter:} $k$.
+
+\noindent \textbf{Output:} A clique $S \subseteq V$ such that $|S| \ge k$.
+\end{framed}
+
+\begin{lemma}[\cite{cygan2015parameterized}]
+    \label{lem:clique-hardness}
+    \CLQ is \textsc{W[1]}-hard.
+\end{lemma}
+
+In the \MULTIWAYCUT problem, rather than arbitrary cut requests, we are given a set of terminals $T \subseteq V$. The goal is to find a set of edges $S$ whose removal separates every pair of distinct terminals in $T$. We refer to such a set $S$ as a \emph{multiway cut}, and to the set $E \setminus S$ as a \emph{multiway uncut}.
+
+Formally, we define \SIEDGEMULTIWAYCUT as follows.
+
+\begin{framed}
+\noindent \textbf{Problem:} \SIEDGEMULTIWAYCUT.
+
+\noindent \textbf{Input:} An undirected graph $G = (V, E)$, a set of terminals $T \subseteq V$, a positive integer $k \in \mathbb{N}$, and a subset of edges $\mathcal{P} \subseteq E$.
+
+\noindent \textbf{Parameter:} $k$.
+
+\noindent \textbf{Output:} Find a multiway uncut $S^*$ of maximum size satisfying $|S^* \triangle \mathcal{P}| \le k$.
+
+\end{framed}
+
+\begin{lemma}
+\label{lem:strict-edge-multicut}
+There exists a parameterized reduction from \CLQ to \SIEDGEMULTIWAYCUT.
+\end{lemma}
+
+\begin{proof}
+Let $(G,k)$ be an instance of \CLQ, where $G=(V,E)$. We construct an instance of \SIEDGEMULTIWAYCUT given by $(G'=(V',E'), T, k', \mathcal{P})$ as follows.
+
+\begin{itemize}
+    \item For every vertex $v \in V$, introduce a new vertex $v'$, and add both $v$ and $v'$ to $V'$.
+    \item Define the terminal set as $T = \{v' \mid v \in V\}$.
+    \item Add the edge $vv'$ with multiplicity $g(k)$ to $E'$, and include it in $\mathcal{P}$. We refer to such edges as \emph{terminal edges}.
+    \item Add each original edge from $E$ to $E'$ with multiplicity $f(k)$.
+    \item Set
+    \[
+    k' = \frac{k(k - 1)}{2} \cdot g(k) + (k - 1)\cdot f(k).
+    \]
+\end{itemize}
+
+We choose
+\[
+f(k) = 2(k-1), \qquad g(k) = k(k-1)-1.
+\]
+
+We emphasize that selecting and deleting an edge means taking all $f(k)$ or $g(k)$ parallel copies; partial selection has no effect. We refer to an edge together with all its parallel copies as a \emph{bundle}. A \emph{terminal bundle} corresponds to a terminal edge. A \emph{non-terminal bundle} corresponds to an edge of the original graph $G$. We assume that in any solution each bundle is either fully included or not included at all. We also say that a vertex is \emph{marked} if the corresponding bundle $vv'$ is not contained in the solution.
+
+Intuitively, the functions $f$ and $g$ are chosen so that the following inequality holds:
+\[
+\left(\frac{k(k-1)}{2}-1\right) f(k) < (k-1) g(k) < \frac{k(k-1)}{2} f(k).
+\]
+
+This inequality guarantees that removing $k-1$ terminal bundles forces the selection of at least $\binom{k}{2}$ non-terminal bundles among the chosen vertices in order to achieve sufficient gain. This, in turn, enforces a clique structure in the original graph. The construction is illustrated in Figure~\ref{fig:strict-mwc}.
+
+Now define the potential function
+\[
+\Phi(t) = \frac{t(t-1)}{2} f(k) - (t-1) g(k).
+\]
+This function represents the maximum gain achievable when $t-1$ vertices are marked (equivalently, when $t-1$ terminal bundles are cut). We will show that under this condition, at most $\binom{t}{2}$ non-terminal bundles can be selected. Hence, $\Phi(t)$ is tight, and the maximum is achieved exactly by a clique structure.
+
+\begin{claims}
+\label{clm:clique-struct}
+Suppose $t-1$ vertices are marked. Then at most $\binom{t}{2}$ non-terminal bundles can be selected. Moreover, if exactly $\binom{t}{2}$ bundles are selected, this enforces a clique of size $t$ in the original graph $G$.
+\end{claims}
+
+\begin{proof}
+Assume that some non-terminal bundles are selected. Consider the connected components of the subgraph induced by the selected bundles. Each such component $C_i$ contains at most one unmarked vertex; otherwise, a terminal path would exist within the component. Let $n_i = |C_i| - 1$. Then
+\[
+n_1 + \cdots + n_\ell = t - 1,
+\]
+which implies
+\[
+\sum_{i=1}^{\ell} \frac{n_i(n_i + 1)}{2} \leq \frac{t(t - 1)}{2}.
+\]
+
+This inequality shows that at most $\frac{t(t - 1)}{2}$ bundles can be selected, since each connected component contributes at most as many bundles as a clique on its vertices. Moreover, equality holds only when $\ell = 1$. Hence, in the tight case, all marked vertices lie in a single connected component, and since the total number of bundles equals $\binom{t}{2}$, this component must form a clique of size $t$ in the original graph $G$.
+\end{proof}
+
+Substituting the definitions of $f(k)$ and $g(k)$, we obtain
+\[
+\Phi(t) = (t - 1)\big(t(k-1) - k(k-1) + 1\big).
+\]
+
+We observe that $\Phi(k) > 0$, while for every $1 \le t < k$, we have $\Phi(t) \le 0$.
+
+We now prove correctness in both directions. Let $S^*$ be a feasible solution in the $k$-exchange neighborhood. We show that $|S^*| \ge \Phi(k)$ if and only if $G$ contains a $k$-clique.
+
+First, assume that $G$ contains a $k$-clique $C$. We construct a solution by removing all bundles $vv'$ for $v \in C$ and activating all $\binom{k}{2}$ non-terminal bundles inside the clique. This yields total gain exactly $\Phi(k)$, and thus a feasible solution of value at least $\Phi(k)$ exists.
+
+Conversely, suppose there exists a solution $S^*$ such that $|S^*| \ge \Phi(k)$. Let $t$ denote one plus the number of marked vertices in this solution. By Claim~\ref{clm:clique-struct}, any configuration with $t-1$ marked vertices yields gain at most $\Phi(t)$, hence $\Phi(t) \ge \Phi(k)$. By the structure of $\Phi$, this implies $t \ge k$.
+
+If $t = k$, then achieving value $\Phi(k)$ requires that all $\binom{k}{2}$ non-terminal bundles among the corresponding vertices are present and fully utilized. By Claim~\ref{clm:clique-struct}, this forces these vertices to induce a $k$-clique in $G$.
+
+Finally, if $t > k$, then selecting $t-1$ terminal bundles would require more than $\binom{k}{2}$ non-terminal bundles to exceed $\Phi(k)$, contradicting the $k$-exchange neighborhood constraint. This contradicts feasibility.
+
+Therefore, $G$ contains a $k$-clique if and only if the constructed instance admits a solution of value at least $\Phi(k)$.
+\end{proof}
+
+\input{figures/strict-mwc}
+
+\subsection{Hardness of the Node Version}
+
+We now consider the vertex-based variant, \INODEMULTICUT. In this setting, the objective involves the removal of vertices rather than edges. To avoid ambiguity, we refer to a vertex solution $S \subseteq V$ as a node-cut, and its complement as a node-uncut. We adopt this terminology throughout.
+
+\begin{framed}
+\noindent \textbf{Problem:} \INODEMULTICUT.
+
+\noindent \textbf{Input:} An undirected graph $G = (V, E)$, a set of cut requests $\mathcal{R} = \{(s_1, t_1), \dots, (s_n, t_n)\}$, a positive integer $k \in \mathbb{N}$, and a subset of vertices $\mathcal{P} \subseteq V$.
+
+\noindent \textbf{Parameter:} $k$.
+
+\noindent \textbf{Output:} Find a node-multiuncut $S^*$ such that $|S^*| \ge |S|$ for every node-multiuncut $S$ satisfying $|S \triangle \mathcal{P}| \le k$.
+\end{framed}
+
+
+To establish the hardness of \INODEMULTICUT, it is enough to demonstrate that the more constrained variant \INODEMULTIWAYCUT is \textsc{W[1]}-hard. Note that \INODEMULTIWAYCUT is a special case of \INODEMULTICUT, since a solver for \INODEMULTICUT can be used to solve \INODEMULTIWAYCUT by considering every pair of distinct terminals as a cut request.
+
+\begin{framed}
+\noindent \textbf{Problem:} \INODEMULTIWAYCUT.
+
+\noindent \textbf{Input:} An undirected graph $G = (V, E)$, a set of terminals $T \subseteq V$, a positive integer $k \in \mathbb{N}$, and a subset of vertices $\mathcal{P} \subseteq V$.
+
+\noindent \textbf{Parameter:} $k$. 
+
+\noindent \textbf{Output:} Find a node-multiway uncut $S^*$ such that $|S^*| \ge |S|$ for every node-multiway uncut $S$ satisfying $|S \triangle \mathcal{P}| \le k$.
+\end{framed}
+
+\begin{lemma}
+    \label{lem:node-reduction}
+    There exists a parameterized reduction from \IS to \INODEMULTIWAYCUT.
+\end{lemma}
+
+\begin{proof}
+    Consider a reduction from an \IS instance $(G=(V, E), k)$ to an \INODEMULTIWAYCUT instance $(G=(V, E), T, k, \mathcal{P})$ constructed as follows:
+    \begin{itemize}
+        \item The graph $G$ and the parameter $k$ remain identical to the original instance.
+        \item We set the terminal set $T = V$ and the initial vertex set $\mathcal{P} = \emptyset$.
+    \end{itemize}
+    The correctness of this reduction follows from the trivial fact $|S| = |S \triangle \emptyset| = |S \triangle \mathcal{P}|$, combined with the following claim:
+
+    \begin{claims}
+        A set $S \subseteq V$ is an independent set in $G$ if and only if $S$ is a node-multiway uncut set for the terminals $T=V$.
+    \end{claims}
+    \begin{proof}
+        First, assume $S$ is an independent set in $G$. By definition, the induced subgraph $G[S]$ contains no edges. Since every pair of distinct vertices in $S$ is separated in $G[S]$, $S$ is a valid node-multiway uncut for any pair of terminals in $T \cap S$. 
+        
+        Conversely, assume $S$ is a feasible node-multiway uncut. Suppose for the sake of contradiction that $S$ is not an independent set. Then there exist two vertices $u, v \in S$ such that $\{u, v\} \in E$. Since $u$ and $v$ are both terminals ($T=V$), the existence of the edge $\{u, v\}$ constitutes a path between them in $G[S]$, contradicting the assumption that $S$ is a feasible node-multiway uncut.
+    \end{proof}
+\end{proof}
+
+By combining Lemma~\ref{lem:node-reduction} with Lemma~\ref{lem:is-hardness}, we conclude that \INODEMULTIWAYCUT is \textsc{W[1]}-hard. By the aforementioned relationship between the problems, this implies that \INODEMULTICUT is also \textsc{W[1]}-hard. Moreover, combining Lemma~\ref{lem:iedgemulticut_reduction}, Lemma~\ref{lem:is-hardness}, Lemma~\ref{lem:strict-edge-multicut}, and Lemma~\ref{lem:clique-hardness} yields hardness results for \IEDGEMULTICUT and \SIEDGEMULTIWAYCUT.
+
+\begin{theorem}[Restatement of Theorem~\ref{thm:cut-problems}]
+\INODEMULTICUT, \IEDGEMULTICUT, \INODEMULTIWAYCUT, and \SIEDGEMULTIWAYCUT are \textsc{W[1]}-hard.
+\end{theorem}
+
+

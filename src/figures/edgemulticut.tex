@@ -1,0 +1,46 @@
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small},
+  pedge/.style={thick,figred},
+  req/.style={dashed,thick,figorange,{Stealth[length=2mm]}-{Stealth[length=2mm]}}]
+% a simple IS instance: the path u - v - w
+\begin{scope}
+\draw[dashed,figblue!60,thick] (-2.1,-0.95) rectangle (2.1,-0.05);
+\node[above left,figblue,font=\footnotesize] at (2.1,-1.0) {$G$};
+\node[gv] (pu) at (-1.4,-0.5) {$u$};
+\node[gv] (pv) at (0,-0.5) {$v$};
+\node[gv] (pw) at (1.4,-0.5) {$w$};
+\draw[thick,figblue] (pu) -- (pv) node[midway,above,font=\scriptsize,text=figblue] {$e_1$};
+\draw[thick,figblue] (pv) -- (pw) node[midway,above,font=\scriptsize,text=figblue] {$e_2$};
+\node[font=\footnotesize] at (0,-1.75) {the \IS{} instance $G$};
+\end{scope}
+% the constructed instance with y in the center
+\begin{scope}[shift={(7.6,0)}]
+\node[cenv] (y) at (0,0.2) {$y$};
+\node[gv] (u) at (-1.9,-0.85) {$u$};
+\node[gv] (v) at (0,1.8) {$v$};
+\node[gv] (w) at (1.9,-0.85) {$w$};
+\draw[thin,black!60] (u) -- (y) (v) -- (y) (w) -- (y);
+% pendant pair for e1 = uv
+\node[reqv] (ue1) at (-3.0,0.0) {$u_{e_1}$};
+\node[reqv] (ve1) at (-1.5,2.35) {$v_{e_1}$};
+\draw[pedge] (u) to[bend left=12] (ue1);
+\draw[pedge] (u) to[bend right=12] (ue1);
+\draw[pedge] (v) to[bend left=12] (ve1);
+\draw[pedge] (v) to[bend right=12] (ve1);
+\draw[req] (ue1) -- (ve1) node[midway,sloped,above,font=\tiny,text=figorange] {$(v_{e_1},u_{e_1})\in\mathcal{R}$};
+% pendant pair for e2 = vw
+\node[reqv] (we2) at (3.0,0.0) {$w_{e_2}$};
+\node[reqv] (ve2) at (1.5,2.35) {$v_{e_2}$};
+\draw[pedge] (w) to[bend left=12] (we2);
+\draw[pedge] (w) to[bend right=12] (we2);
+\draw[pedge] (v) to[bend left=12] (ve2);
+\draw[pedge] (v) to[bend right=12] (ve2);
+\draw[req] (we2) -- (ve2) node[midway,sloped,above,font=\tiny,text=figorange] {$(v_{e_2},w_{e_2})\in\mathcal{R}$};
+\node[text=figred,font=\scriptsize] at (-3.0,-0.95) {$\times 2$, in $\mathcal{P}$};
+\node[font=\footnotesize] at (0,-1.75) {the constructed instance $G'$ with the central vertex $y$};
+\end{scope}
+\end{tikzpicture}
+\caption{The reduction of Lemma~\ref{lem:iedgemulticut_reduction}, shown for an \IS{} instance $G$ that is a path on three vertices (left). In $G'$, every vertex of $G$ is connected to a central vertex $y$. For each edge $e = uv$ of $G$, we introduce two pendant vertices $u_e$ and $v_e$, each attached to $u$ and $v$, respectively, by edges of multiplicity two (shown in red and belonging to $\mathcal{P}$). In addition, we add a cut request $(v_e, u_e)$ (shown as a dashed edge). The edges of $G$ themselves are not part of $G'$. A path between a request pair must pass through $y$ and exists exactly when both star edges $uy$ and $vy$ are kept, so the kept star edges $\{vy \in S^* \setminus \mathcal{P}\}$ correspond to an independent set of $G$.}
+\label{fig:edge-multicut-gadget}
+\end{figure}

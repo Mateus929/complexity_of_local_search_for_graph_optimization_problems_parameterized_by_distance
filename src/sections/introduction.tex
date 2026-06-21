@@ -1,0 +1,125 @@
+\begin{abstract}
+We study the parameterized complexity of local search for graph optimization problems under
+the framework of Anand et al.~\cite{anand2025complexitylocalsearchcsps}, in which one is given a (possibly infeasible)
+promise set $\mathcal{P} \subseteq U$ and a parameter $k$, and the goal is to find an optimal feasible
+solution $S^*$ within the $k$-exchange neighborhood of $\mathcal{P}$, i.e., satisfying $|S \triangle \mathcal{P}| \leq k$.
+
+We prove \textsc{W[1]}-hardness for a broad class of graph problems in this framework.
+For cut problems, we show that 
+\INODEMULTICUT,
+\IEDGEMULTICUT, and \INODEMULTIWAYCUT are \textsc{W[1]}-hard, and that \SIEDGEMULTIWAYCUT is also \textsc{W[1]}-hard.
+
+For forbidden subgraph problems, we analyze \IFSP$(\mathcal{F})$,
+where the goal is to find a largest induced $\mathcal{F}$-free subgraph within the
+$k$-exchange neighborhood of $\mathcal{P}$. We show that this problem is \textsc{W[1]}-hard whenever
+$\mathcal{F}$ is a family of connected graphs (not containing the single-vertex graph) and at
+least one of the following holds: (1)~$|\mathcal{F}| = 1$; (2)~$\mathcal{F}$ contains a tree;
+(3)~$\mathcal{F}$ contains a unicyclic graph; or (4)~$\mathcal{F}$ consists of a single biclique
+and contains no other bipartite graph. This subsumes many well-studied problems, most notably including \textsc{Improve $H$-HittingSubgraph} and \textsc{ImproveOddCycleTransversal}.
+\end{abstract}
+
+\section{Introduction}
+
+Optimization problems can be viewed in the following way. Given a universe $U$ and a family of \emph{feasible subsets} $\mathcal{S} \subseteq 2^U$, the goal is to find a set $S \in \mathcal{S}$ that maximizes $|S|$, or equivalently, to find a smallest set $T \subseteq U$ such that $U \setminus T \in \mathcal{S}$. For instance, given a graph $G = (V,E)$, if $U = V$ and $\mathcal{S}$ is the collection of all independent sets, i.e., sets in which no edge of $G$ has both endpoints contained in the set, then we obtain the \IS problem. Equivalently, this formulation yields the \VC problem. In this problem, we are asked to find a minimum-sized vertex cover, that is, a set $T \subseteq V$ such that every edge of $G$ has at least one endpoint in $T$. Indeed, a set $T \subseteq V$ is a vertex cover if and only if its complement $V \setminus T$ is an independent set. In this sense, the \IS and \VC problems are equivalent.
+
+Many optimization problems on graphs are NP-hard, and thus it is unlikely that we can find efficient algorithms that optimally solve arbitrary instances of these problems. NP-hardness is a worst-case notion, and what it really tells us is that there exists a polynomial-time reduction from a known NP-hard problem, such as \textsc{3-SAT}, to the problem at hand. However, practical instances may exhibit additional structure that can be exploited to efficiently find optimal solutions. Parameterized complexity provides a framework for analyzing this structure: in addition to the input size $n$, one considers a parameter $k$ that captures some aspect of the instance, and the goal is to design \emph{fixed-parameter tractable} (FPT) algorithms that run in time $f(k)\cdot n^{c}$ for some computable function $f$ and a constant $c$ independent of $k$. When the parameter value $k$ is small, such algorithms can be efficient even for large input size $n$, since the dependence on $n$ remains polynomial. A canonical example of a problem that is NP-hard in general but admits an FPT algorithm is \VC parameterized by solution size. In parametrized \VC, we are given a graph $G$ and an integer $k$, and the goal is to determine whether there exists a vertex cover $T$ with $|T| \leq k$. This problem can be solved in $O(2^k \cdot n)$ time when parameterized by $k$. On the other end of the spectrum, there are problems that are \textsc{W[1]}-hard, meaning they are unlikely to admit FPT algorithms, with the canonical example being \IS parameterized by solution size: given a graph $G$ and an integer $k$, the problem asks whether there exists a set $S \subseteq V(G)$ of size at least $k$ that is an independent set. No algorithm running in time $f(k)\cdot n^{c}$ for any function $f$ and constant $c$ is known for \IS, and it is widely believed that no such FPT algorithm exists.
+
+The above optimization problem serves as an example where the minimization version, i.e., \VC, is tractable, while the maximization version, \IS, is hard when parameterized by the solution size. However, in the field of parameterized complexity there are problems for which both the minimization and maximization versions are fixed-parameter tractable. This raises the question of whether one can extend the framework in order to capture both minimization and maximization problems in a unified way. 
+
+Anand et al.~\cite{anand2025complexitylocalsearchcsps} introduced such a framework, inspired by local search and learning-augmented algorithms. Formally, together with the input instance, in an optimization problem, we are given a promise set $\mathcal{P} \subseteq U$, which is not necessarily feasible, and we ask to find an optimal feasible solution $S \in \mathcal{S}$ such that $|S \triangle \mathcal{P}| \leq k$, where $\triangle$ denotes the symmetric difference. Equivalently, we are searching for an optimal solution within the $k$-exchange neighborhood of $\mathcal{P}$, that is, the set of all feasible solutions that can be obtained from $\mathcal{P}$ by deleting and adding at most $k$ elements. One may then ask whether the problem remains tractable when restricted to this neighborhood around a given (possibly infeasible) reference solution, when parametrized by $k$. Moreover, observe that this framework generalizes the standard parameterizations discussed above: choosing the promise $\mathcal{P} = \emptyset$ yields the maximization version of the optimization problem, while choosing $\mathcal{P} = U$ yields the minimization version.
+
+To exemplify the framework, let us again consider the \VC/\IS pair. The variant of this problem in the framework of Anand et al.~\cite{anand2025complexitylocalsearchcsps} is \textsc{ImproveVertexCover--IndependentSet}: the input consists of a graph $G$, a parameter $k$, and a promise set $\mathcal{P} \subseteq V(G)$, with the guarantee that there exists an optimal independent set $S$ in $G$ such that $|\mathcal{P} \triangle S| \leq k$. The goal is then to compute an optimal independent set in $G$.\footnote{Technically, the definition of Anand et al.~\cite{anand2025complexitylocalsearchcsps} is slightly different: they do not assume that an optimal solution lies within the $k$-exchange neighborhood of the prediction set $\mathcal{P}$, and instead only require the algorithm to output a solution whose value is at least as good as the value of any feasible solution $S$ satisfying $|\mathcal{P} \triangle S| \leq k$.} This problem is clearly hard, as it generalizes \IS, which is hard in its own right.
+
+\subsection{Related Work and Discussion}
+
+Local search is one of the most common approaches used in practice for solving hard optimization problems. It is frequently employed as a subroutine in heuristic frameworks such as machine learning methods and evolutionary algorithms. The idea behind local search is the following: starting from an initial solution, one iteratively improves it by searching for a better solution in a suitably defined neighborhood. There has been extensive research on this topic, in particular within the framework of parameterized complexity. In this setting, the problem can be formulated as follows: given a problem instance $I$, a solution $S$, and a parameter $k$, the goal is to either find a better solution in the $k$-exchange neighborhood of $S$, or correctly determine that no such improvement exists, in FPT time. 
+
+The first breakthrough in this area was obtained by Marx~\cite{marx2008searching}, who proved that finding a local improvement in the $k$-exchange neighborhood for \textsc{TSP} is \textsc{W[1]}-hard. However, the question remained whether there exist faster-than-brute-force methods for exploring the $k$-exchange neighborhood for other problems. Soon after, Fellows et al.~\cite{fellows2012local} addressed this question by providing FPT algorithms for problems such as \VC and \OCT on special classes of graphs.
+
+This framework of local search, called strict local search, can be relaxed into permissive local search, introduced by Dániel Marx and Ildikó Schlotter~\cite{marx2011stable}. In this model, we are given a solution $S$ and we are asked to find a better solution $S'$, which may not be in the $k$-exchange neighborhood of $S$, or determine that every solution differing from $S$ within the $k$-exchange neighborhood is not better than $S$. The main difference between strict and permissive versions of local search is that in the strict version we are forced to find the better solution in the neighborhood, while in the permissive version we may find any better solution. It is trivial that the strict version of local search is harder, as a solution to it implies a solution to the permissive version. However, it remained an interesting question whether there is a problem that is hard in the strict version but tractable in the permissive version. This question was soon answered by Gaspers et al.~\cite{gaspers2012don}, by showing that \VC for a significantly larger class of sparse graphs remains \textsc{W[1]}-hard in the strict version of local search, but is FPT in the permissive version.
+
+Our local search model is based on a recent framework introduced by Anand et al.~\cite{anand2025complexitylocalsearchcsps}. The important differences between previous models and the new model are as follows: in previous models the given set must be a feasible solution, whereas now we are given a promise set that may not be feasible. Another difference is that we are not simply asked to find a better solution, but rather the optimal solution among those in its neighborhood, if one exists. In their paper, Anand et al.~\cite{anand2025complexitylocalsearchcsps} showed that this is a powerful way of thinking about local search by providing both hardness results and FPT algorithms for many constraint satisfaction problems (CSPs for short) in their framework, including \MAXCUT. In the \MAXCUT problem, given a graph $G$, the goal is to find a partition of the vertices into two sets that maximizes the number of edges crossing the partition, or equivalently, to find the largest bipartite subgraph of $G$. Anand et al.~\cite{anand2025complexitylocalsearchcsps} showed that \IMAXCUT is in FPT when parameterized by $k$, and asked whether other prominent graph optimization problems, such as \MULTICUT, among others, also admit FPT algorithms in this framework. In this paper, we answer some of these questions in the negative and provide hardness results for a broader class of graph optimization problems.
+
+\subsection{Our Results}
+
+To formalize our framework, we define the following local search variant of an optimization problem \textsc{(*)}, which we denote by \textsc{Improve(*)}:
+
+
+\begin{framed}
+\noindent \textbf{Problem:} \textsc{Improve(*)}.
+
+\noindent \textbf{Input:} A \textsc{(*)} instance $I$, a positive integer $k$, and a promise set $\mathcal{P}$.
+
+\noindent \textbf{Parameter:} $k$.
+
+\noindent \textbf{Output:} Find a feasible solution $S^*$ such that $|S^*| \ge |S|$ for every feasible solution $S$ satisfying $|S \triangle \mathcal{P}| \le k$.
+\end{framed}
+
+The local search model defined above will be referred to as the permissive version. In addition, we define a strict version of our local search model in a similar manner. The problem \textsc{StrictImprove(*)} is defined as follows:
+
+\begin{framed}
+\noindent \textbf{Problem:} \textsc{StrictImprove(*)}.
+
+\noindent \textbf{Input:} A \textsc{(*)} instance $I$, a positive integer $k$, and a promise set $\mathcal{P}$.
+
+\noindent \textbf{Parameter:} $k$.
+
+\noindent \textbf{Output:} Find a feasible solution $S^*$ of maximum size satisfying $|S^* \triangle \mathcal{P}| \leq k$.
+\end{framed}
+
+In our research, we consider a large class of graph problems and show that many of them are hard in our local search framework. We mainly focus on two directions. In the first direction, we consider cut problems, while in the second direction, we consider forbidden subgraph problems, which generalize a large number of problems studied in parameterized complexity.
+
+One of the main contributions of this paper is a hardness result for \IEDGEMULTICUT. In the \MULTICUT problem, we are given a graph $G=(V,E)$, a set of cut requests $\mathcal{R}=\{(s_1,t_1),\ldots,(s_n,t_n)\}$, and an integer $k$. The goal is to determine whether it is possible to delete at most $k$ vertices or edges so that there is no $s_i$--$t_i$ path for any pair $(s_i,t_i)\in\mathcal{R}$. Depending on whether vertex deletion or edge deletion is allowed, we obtain the problems \NODEMULTICUT and \EDGEMULTICUT, respectively. For both versions, we demonstrate hardness results in our local search framework.
+
+In addition, we consider a more specific version of \MULTICUT, namely \MULTIWAYCUT. In the \MULTIWAYCUT problem, we are given a graph $G=(V,E)$, a set of terminals $T\subseteq V$, and an integer $k$. The goal is to determine whether it is possible to delete at most $k$ vertices or edges so that there is no path between any two distinct terminals. As before, this yields vertex-deletion and edge-deletion variants of the problem. Observe that \MULTICUT is at least as general as \MULTIWAYCUT: given an instance of \MULTIWAYCUT, one can obtain an equivalent instance of \MULTICUT by taking every pair of terminals as a cut request.
+
+In our local search framework, we show that the permissive version of \NODEMULTIWAYCUT is W[1]-hard. In addition, we show that the strict version of \EDGEMULTIWAYCUT is W[1]-hard. It remains an interesting open question to classify the complexity of the permissive version of \EDGEMULTIWAYCUT, i.e., whether \IEDGEMULTIWAYCUT is fixed-parameter tractable or W[1]-hard.
+
+One of the main theorems of this paper is the following:
+
+\begin{theorem}
+\INODEMULTICUT, \IEDGEMULTICUT, \INODEMULTIWAYCUT, and \SIEDGEMULTIWAYCUT are W[1]-hard.
+\label{thm:cut-problems}
+\end{theorem}
+
+
+In addition, we considered the \textsc{Forbidden Subgraph} problem in our framework. The \textsc{Forbidden Subgraph} problem is characterized by a family of undirected graphs $\mathcal{F}$, which may be finite or infinite. More formally, in \textsc{ForbiddenSubgraph}$(\mathcal{F})$, we are given a graph $G=(V,E)$ together with an integer $k$, and we ask whether it is possible to delete at most $k$ vertices from $G$ so that the resulting graph contains no subgraph isomorphic to any graph in $\mathcal{F}$. A graph satisfying this property is called $\mathcal{F}$-free.
+
+Many problems in parameterized complexity can be expressed in this form. For example, if $\mathcal{F}$ consists of a single edge, then we obtain the \VC problem. If $\mathcal{F}$ is the family of all cycles, then we obtain the \textsc{FeedbackVertexSet} problem.
+If $\mathcal{F}$ is the family of all odd cycles, then we obtain the \OCT problem.
+ 
+To classify the complexity of \IFSP$(\mathcal{F})$, we focus on families $\mathcal{F}$ consisting of connected graphs and identify several broad conditions that cover many of the graph modification problems commonly studied in parameterized complexity. Our goal is to show that \IFSP$(\mathcal{F})$ is W[1]-hard whenever the forbidden family contains sufficiently simple connected structures, such as trees, unicyclic graphs, or certain bicliques.
+
+\begin{theorem}
+Let $\mathcal{F}$ be a family of connected graphs that does not contain the single-vertex graph. If at least one of the following holds:
+\begin{enumerate}
+\item $|\mathcal{F}| = 1$;
+\item $\mathcal{F}$ contains a tree;
+\item $\mathcal{F}$ contains a unicyclic graph; that is, a graph that becomes a tree after the deletion of a single edge.
+\item $\mathcal{F}$ consists of a single biclique and contains no other bipartite graph,
+\end{enumerate}
+then \IFSP$(\mathcal{F})$ is W[1]-hard.
+\label{thm:fsp}
+\end{theorem}
+
+
+The most technical contribution of this paper is the proof that the permissive version of \textsc{$H$-HittingSubgraph} is \textsc{W[1]}-hard. This problem is precisely \IFSP$(\mathcal{F})$ with $|\mathcal{F}|=1$, and is therefore covered by the theorem above.
+
+We also note the contrast between \MAXCUT/\BIP and \OCT in our setting: there are edge and, respectively, vertex deletion versions of the problem asking to make a graph bipartite.
+Anand et al.~\cite{anand2025complexitylocalsearchcsps} showed that the edge deletion version is in FPT, while our hardness result implies that the vertex deletion variant is \textsc{W[1]}-hard.
+
+\subsection{Future Directions}
+
+There are many natural directions for future work that can be studied. We list some of them that we believe could be interesting:
+
+\begin{enumerate}
+    \item One may study the complexity of local search for the permissive version of \EDGEMULTIWAYCUT~\cite{marx2006parameterized}.
+
+    \item As already mentioned in~\cite{anand2025complexitylocalsearchcsps},
+    it would be interesting to obtain analogous results for other cut problems such as \textsc{MinBisection}~\cite{cygan2014minimum} and \textsc{$k$-Cut}~\cite{kawarabayashi2011minimum}.
+
+    \item It is also interesting to investigate whether the classification of a forbidden family can be extended. One may consider allowing any finite $\mathcal{F}$, or families $\mathcal{F}$ that contain a clique.
+
+    \item Although the forbidden subgraph problem in our framework considers vertex deletion, one can similarly consider the edge deletion variant. It would be interesting to see whether a classification exists for this edge-deletion version. Note that our classification does not extend to edge deletion: by Anand et al.~\cite{anand2025complexitylocalsearchcsps}, \MAXCUT is FPT in their framework, which corresponds to forbidding odd cycles, whereas we show that the vertex-deletion version for odd cycles is \textsc{W[1]}-hard.
+\end{enumerate}
+

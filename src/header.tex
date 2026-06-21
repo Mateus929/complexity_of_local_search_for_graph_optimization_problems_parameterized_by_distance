@@ -1,0 +1,238 @@
+\usepackage{framed}
+\usepackage{mdframed}
+
+\definecolor{DarkGray}{rgb}{0.66, 0.66, 0.66}
+\definecolor{DarkPowderBlue}{rgb}{0.0, 0.2, 0.6}
+\definecolor{fluorescentyellow}{rgb}{0.8, 1.0, 0.0}
+\definecolor{ForestGreen}{rgb}{0.1333,0.5451,0.1333}
+\definecolor{DarkRed}{rgb}{0.65,0,0}
+
+
+\renewcommand\UrlFont{\color{blue}\rmfamily}
+\urlstyle{rm}
+
+\Crefname{algocf}{Algorithm}{Algorithms}
+\crefname{algocfline}{line}{lines}
+\Crefname{invariant}{Invariant}{Invariants}
+\Crefname{claims}{Claim}{Claims} 
+
+\usepackage{mathrsfs}
+\usepackage{xspace}
+\usepackage{soul}
+\usepackage{latexsym}
+\usepackage{bbm}
+\usepackage{thm-restate}
+\usepackage{nicefrac}            %
+\usepackage{microtype}      
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{claims}[theorem]{Claim}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+
+%%%% MATH COMMANDS
+
+\newcommand{\calP}{\mathcal{P}}
+
+%%%%%%% WRAPPERS %%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\Improved}[1]{%
+    \ifmmode
+      \operatorname{\textsc{Improved#1}}%
+    \else
+      \textsc{Improved#1}%
+    \fi\xspace
+}
+
+%%%%%%% PROBLEMS %%%%%%%%%%%%%%%%%%%
+
+\newcommand{\EDGEMULTICUT}{%
+    \ifmmode
+      \operatorname{\textsc{EdgeMultiCut}}%
+    \else
+      \textsc{EdgeMultiCut}%
+    \fi\xspace
+}
+
+\newcommand{\BIP}{%
+    \ifmmode
+      \operatorname{\textsc{EdgeBipartization}}%
+    \else
+      \textsc{EdgeBipartization}%
+    \fi\xspace
+}
+
+\newcommand{\OCT}{%
+    \ifmmode
+      \operatorname{\textsc{OddCycleTransversal}}%
+    \else
+      \textsc{OddCycleTransversal}%
+    \fi\xspace
+}
+
+
+\newcommand{\MULTICUT}{%
+    \ifmmode
+      \operatorname{\textsc{MultiCut}}%
+    \else
+      \textsc{MultiCut}%
+    \fi\xspace
+}
+
+
+\newcommand{\VC}{%
+    \ifmmode
+      \operatorname{\textsc{VertexCover}}%
+    \else
+      \textsc{VertexCover}%
+    \fi\xspace
+}
+
+\newcommand{\MAXCUT}{%
+    \ifmmode
+      \operatorname{\textsc{MaxCut}}%
+    \else
+      \textsc{MaxCut}%
+    \fi\xspace
+}
+
+\newcommand{\NODEMULTICUT}{%
+    \ifmmode
+      \operatorname{\textsc{NodeMultiCut}}%
+    \else
+      \textsc{NodeMultiCut}%
+    \fi\xspace
+}
+
+\newcommand{\NODEMULTIWAYCUT}{%
+    \ifmmode
+      \operatorname{\textsc{NodeMultiwayCut}}%
+    \else
+      \textsc{NodeMultiwayCut}%
+    \fi\xspace
+}
+
+\newcommand{\MULTIWAYCUT}{%
+    \ifmmode
+      \operatorname{\textsc{MultiwayCut}}%
+    \else
+      \textsc{MultiwayCut}%
+    \fi\xspace
+}
+
+\newcommand{\EDGEMULTIWAYCUT}{%
+    \ifmmode
+      \operatorname{\textsc{EdgeMultiwayCut}}%
+    \else
+      \textsc{EdgeMultiwayCut}%
+    \fi\xspace
+}
+
+\newcommand{\NODEPLANER}{%
+    \ifmmode
+      \operatorname{\textsc{PlanarNodeDeletion}}%
+    \else
+      \textsc{PlanarNodeDeletion}%
+    \fi\xspace
+}
+
+\newcommand{\IS}{%
+    \ifmmode
+      \operatorname{%
+       \textsc{Independent}\allowbreak\ \textsc{Set}%
+      }%
+    \else
+      \textsc{IndependentSet}%
+    \fi\xspace
+  }
+
+  \newcommand{\CLQ}{%
+    \ifmmode
+      \operatorname{%
+       \textsc{Clique}%
+      }%
+    \else
+      \textsc{Clique}%
+    \fi\xspace
+  }
+
+\newcommand{\FSP}{%
+    \ifmmode
+      \operatorname{\textsc{ForbiddenSubgraph}}%
+    \else
+      \textsc{ForbiddenSubgraph}%
+    \fi\xspace
+  }
+
+
+%%%%%%%%%%%%% IMPROVED PROBLEMS
+
+\newcommand{\INODEPLANER}{%
+    \ifmmode
+      \operatorname{\textsc{ImprovePlanarNodeDeletion}}%
+    \else
+      \textsc{ImprovePlanarNodeDeletion}%
+    \fi\xspace
+}
+
+\newcommand{\IEDGEMULTICUT}{%
+    \ifmmode
+      \operatorname{\textsc{ImproveEdgeMultiCut}}%
+    \else
+      \textsc{ImproveEdgeMultiCut}%
+    \fi\xspace
+}
+
+\newcommand{\INODEMULTICUT}{%
+    \ifmmode
+      \operatorname{\textsc{ImproveNodeMultiCut}}%
+    \else
+      \textsc{ImproveNodeMultiCut}%
+    \fi\xspace
+}
+
+\newcommand{\INODEMULTIWAYCUT}{%
+    \ifmmode
+      \operatorname{\textsc{ImproveNodeMultiwayCut}}%
+    \else
+      \textsc{ImproveNodeMultiwayCut}%
+    \fi\xspace
+}
+
+\newcommand{\IEDGEMULTIWAYCUT}{%
+    \ifmmode
+      \operatorname{\textsc{ImproveEdgeMultiwayCut}}%
+    \else
+      \textsc{ImproveEdgeMultiwayCut}%
+    \fi\xspace
+}
+
+\newcommand{\SIEDGEMULTIWAYCUT}{%
+    \ifmmode
+      \operatorname{\textsc{StrictImproveEdgeMultiwayCut}}%
+    \else
+      \textsc{StrictImproveEdgeMultiwayCut}%
+    \fi\xspace
+}
+
+\newcommand{\IFSP}{%
+    \ifmmode
+      \operatorname{\textsc{ImproveForbiddenSubgraph}}%
+    \else
+      \textsc{ImproveForbiddenSubgraph}%
+    \fi\xspace
+  }
+
+
+\newcommand{\IMAXCUT}{%
+    \ifmmode
+      \operatorname{\textsc{ImproveMaxCut}}%
+    \else
+      \textsc{ImproveMaxCut}%
+    \fi\xspace
+}
+

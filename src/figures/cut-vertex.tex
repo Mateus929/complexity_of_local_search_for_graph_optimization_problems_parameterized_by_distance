@@ -1,0 +1,82 @@
+\begin{figure}[h]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[every node/.style={font=\small}]
+% H with a cut vertex and three cut components
+\begin{scope}
+\node[av] (c) at (0,0) {$c$};
+% H^1: path d - w1 - w2, c adjacent to d and w2
+\node[hv] (d)  at (-1.6,1.0) {$d$};
+\node[hv] (w1) at (-2.6,0.0) {};
+\node[hv] (w2) at (-1.6,-1.0) {};
+\draw[thick] (c) -- (d) -- (w1) -- (w2) -- (c);
+% H^2: triangle e1 e2 e3, c adjacent to e1 and e3
+\node[pv] (e1) at (1.4,1.3) {};
+\node[pv] (e2) at (2.6,1.5) {};
+\node[pv] (e3) at (2.1,0.55) {};
+\draw[thick] (c) -- (e1) (c) -- (e3);
+\draw[thick] (e1) -- (e2) (e1) -- (e3) (e2) -- (e3);
+% H^3: path f1 - f3 - f4 - f2, c adjacent to both ends f1 and f2
+\node[lv] (f1) at (1.4,-0.55) {};
+\node[lv] (f3) at (2.6,-0.6) {};
+\node[lv] (f4) at (2.9,-1.6) {};
+\node[lv] (f2) at (1.7,-1.75) {};
+\draw[thick] (c) -- (f1) (c) -- (f2);
+\draw[thick] (f1) -- (f3) (f3) -- (f4) (f4) -- (f2);
+\draw[figbrown,thick,dotted] (-1.95,0) ellipse (1.2 and 1.6);
+\draw[figred,thick,dotted] (2.0,1.1) ellipse (1.25 and 1.0);
+\draw[figorange,thick,dotted] (2.15,-1.15) ellipse (1.5 and 1.15);
+\node[text=figbrown,font=\footnotesize] at (-1.95,-1.9) {$H^1$ (smallest)};
+\node[text=figred,font=\footnotesize] at (2.1,2.4) {$H^2$};
+\node[text=figorange,font=\footnotesize] at (3.5,-2.0) {$H^3$};
+\end{scope}
+% the construction around one edge
+\begin{scope}[shift={(10.6,-1.0)}]
+\node[gv] (bx) at (-1.6,1.2) {$x$};
+\node[gv] (by) at (1.6,1.2) {$y$};
+\draw[thick,figblue] (bx) -- (by);
+% H_x^2 (triangle) above-left of x
+\node[pv] (lt1) at (-3.0,2.2) {};
+\node[pv] (lt2) at (-4.0,1.7) {};
+\node[pv] (lt3) at (-3.1,1.2) {};
+\draw[thick,figred] (bx) -- (lt1) (bx) -- (lt3);
+\draw[thick,figred] (lt1) -- (lt2) (lt1) -- (lt3) (lt2) -- (lt3);
+\node[text=figred,font=\footnotesize] at (-4.0,2.35) {$H_x^2$};
+% H_x^3 (path attached at both ends) below-left of x
+\node[lv] (lf1) at (-3.0,0.45) {};
+\node[lv] (lf3) at (-4.1,0.6) {};
+\node[lv] (lf4) at (-4.4,-0.4) {};
+\node[lv] (lf2) at (-3.2,-0.6) {};
+\draw[thick,figorange] (bx) -- (lf1) (bx) -- (lf2);
+\draw[thick,figorange] (lf1) -- (lf3) (lf3) -- (lf4) (lf4) -- (lf2);
+\node[text=figorange,font=\footnotesize] at (-4.5,-1.0) {$H_x^3$};
+% H_y^2 mirrored
+\node[pv] (rt1) at (3.0,2.2) {};
+\node[pv] (rt2) at (4.0,1.7) {};
+\node[pv] (rt3) at (3.1,1.2) {};
+\draw[thick,figred] (by) -- (rt1) (by) -- (rt3);
+\draw[thick,figred] (rt1) -- (rt2) (rt1) -- (rt3) (rt2) -- (rt3);
+\node[text=figred,font=\footnotesize] at (4.0,2.35) {$H_y^2$};
+% H_y^3 mirrored
+\node[lv] (rf1) at (3.0,0.45) {};
+\node[lv] (rf3) at (4.1,0.6) {};
+\node[lv] (rf4) at (4.4,-0.4) {};
+\node[lv] (rf2) at (3.2,-0.6) {};
+\draw[thick,figorange] (by) -- (rf1) (by) -- (rf2);
+\draw[thick,figorange] (rf1) -- (rf3) (rf3) -- (rf4) (rf4) -- (rf2);
+\node[text=figorange,font=\footnotesize] at (4.5,-1.0) {$H_y^3$};
+% H_x^y: copy of H^1 with d <-> y; chain y - w1 - w2 - x, above the edge
+\node[hv] (g1) at (0.6,2.15) {};
+\node[hv] (g2) at (-0.6,2.15) {};
+\draw[thick,figbrown] (by) -- (g1) -- (g2) -- (bx);
+\node[text=figbrown,font=\footnotesize] at (0,2.6) {$H_x^y$};
+% H_y^x: symmetric chain x - w1' - w2' - y, below the edge
+\node[hv] (h1) at (-0.6,0.3) {};
+\node[hv] (h2) at (0.6,0.3) {};
+\draw[thick,figbrown] (bx) -- (h1) -- (h2) -- (by);
+\node[text=figbrown,font=\footnotesize] at (0,-0.15) {$H_y^x$};
+\end{scope}
+\end{tikzpicture}}
+\caption{The reduction of the second claim of Lemma~\ref{lem:1-fsp-reduction}, shown for a graph $H$ whose cut vertex $c$ has $\ell = 3$ cut components and which contains no cut vertex other than $c$; the smallest component $H^1$ has three vertices, with $d \in V(H^1)$ adjacent to $c$. Every vertex $v$ of $G$ receives copies of the components $H^2,\dots,H^\ell$ with $v$ playing the cut vertex $c$, and every edge $\{x,y\}$ receives a copy of $H^1$ in which $d$ is identified with $y$ and the $c$-neighbors are joined to $x$ (the gadget $H_x^y$, drawn above the edge), and symmetrically $H_y^x$ (below the edge). If $x,y \in X$ are adjacent, then $\{x,y\} \cup V(H_x^y) \cup V(H_x^2) \cup \cdots \cup V(H_x^\ell)$ induces a copy of $H$ with $x$ playing $c$.}
+\label{fig:single-cutvertex}
+\end{figure}

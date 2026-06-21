@@ -1,0 +1,66 @@
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small},
+  fb/.style={thin,figblue},
+  gb/.style={thin,figred},
+  keep/.style={very thick,figgreen}]
+% the construction for one G-edge
+\begin{scope}
+\node[gv] (u) at (-1.1,0.6) {$u$};
+\node[gv] (v) at (1.1,0.6) {$v$};
+\node[termv] (up) at (-1.1,-1.0) {$u'$};
+\node[termv] (vp) at (1.1,-1.0) {$v'$};
+\draw[fb] (u) to[bend left=20] (v);
+\draw[fb] (u) -- (v);
+\draw[fb] (u) to[bend right=20] (v);
+\node[text=figblue,font=\scriptsize] at (0,1.2) {$\times f(k)$};
+\foreach \s/\t in {u/up, v/vp} {
+  \draw[gb] (\s) to[bend left=18] (\t);
+  \draw[gb] (\s) -- (\t);
+  \draw[gb] (\s) to[bend right=18] (\t);
+}
+\node[text=figred,font=\scriptsize] at (-2.3,-0.2) {$\times g(k)$, in $\mathcal{P}$};
+\node[text=figred,font=\scriptsize] at (2.3,-0.2) {$\times g(k)$, in $\mathcal{P}$};
+\node[font=\footnotesize] at (0,-1.95) {the construction for one $G$-edge $uv$};
+\end{scope}
+% the intended clique solution for k = 3
+\begin{scope}[shift={(7.8,-0.05)}]
+\node[markedv] (bu) at (-1.2,0.7) {$u$};
+\node[markedv] (bv) at (1.2,0.7) {$v$};
+\node[gv] (bw) at (0,-0.6) {$w$};
+\node[gv] (bs) at (-2.5,-1.1) {$s$};
+\node[termv] (bup) at (-2.4,1.3) {$u'$};
+\node[termv] (bvp) at (2.4,1.3) {$v'$};
+\node[termv] (bwp) at (0,-1.9) {$w'$};
+\node[termv] (bsp) at (-3.55,-1.7) {$s'$};
+\foreach \s/\t in {bu/bv, bu/bw, bv/bw} {
+  \draw[keep] (\s) to[bend left=12] (\t);
+  \draw[keep] (\s) -- (\t);
+  \draw[keep] (\s) to[bend right=12] (\t);
+}
+\foreach \s/\t in {bu/bup, bv/bvp} {
+  \draw[dotted,figred] (\s) to[bend left=15] (\t);
+  \draw[dotted,figred] (\s) -- (\t);
+  \draw[dotted,figred] (\s) to[bend right=15] (\t);
+  \draw[thick,figorange] ($($(\s)!0.5!(\t)$)+(-0.15,-0.15)$) -- ($($(\s)!0.5!(\t)$)+(0.15,0.15)$);
+  \draw[thick,figorange] ($($(\s)!0.5!(\t)$)+(-0.15,0.15)$) -- ($($(\s)!0.5!(\t)$)+(0.15,-0.15)$);
+}
+\draw[gb] (bw) to[bend left=15] (bwp);
+\draw[gb] (bw) -- (bwp);
+\draw[gb] (bw) to[bend right=15] (bwp);
+% the non-clique vertex s: its original bundles into the clique are
+% cut, while its own terminal bundle stays
+\foreach \s/\t in {bs/bu, bs/bw} {
+  \draw[dotted,figblue] (\s) to[bend left=10] (\t);
+  \draw[dotted,figblue] (\s) -- (\t);
+  \draw[dotted,figblue] (\s) to[bend right=10] (\t);
+}
+\draw[gb] (bs) to[bend left=15] (bsp);
+\draw[gb] (bs) -- (bsp);
+\draw[gb] (bs) to[bend right=15] (bsp);
+\node[font=\footnotesize,align=center] at (0,-2.65) {the intended solution\\for a $k$-clique ($k=3$)};
+\end{scope}
+\end{tikzpicture}
+\caption{The reduction from \CLQ{} to \SIEDGEMULTIWAYCUT{}. Left: every $G$-edge becomes a bundle of $f(k)$ parallel edges, and every vertex $v$ is joined to its private terminal $v'$ (squares) by a bundle of $g(k)$ parallel terminal edges contained in $\mathcal{P}$. Right: for a $k$-clique $\{u,v,w\}$, the intended solution keeps all $\binom{k}{2}$ clique bundles (green) and cuts the terminal bundles of $k-1$ marked vertices (dotted, crossed); one clique vertex may stay unmarked, since each connected component may contain at most one terminal. For a vertex $s$ outside the clique the roles are reversed: $s$ keeps its terminal bundle, and the bundles of its original edges into the clique are cut instead. The resulting gain is exactly $F(k) = \binom{k}{2} f(k) - (k-1)g(k) > 0$.}
+\label{fig:strict-mwc}
+\end{figure}

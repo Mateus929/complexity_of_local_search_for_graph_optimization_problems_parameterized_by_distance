@@ -1,0 +1,82 @@
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}]
+
+% ---------------- the construction G' ----------------
+\begin{scope}
+% fitted enclosures for the structures H_{xy}, H_{yz}
+\draw[structure,rounded corners=18pt]
+  (-2.7,1.85) -- (0.7,1.85) -- (-0.25,-1.3) -- (-2.1,-1.3) -- cycle;
+\draw[structure,rounded corners=18pt]
+  (-0.7,1.85) -- (2.7,1.85) -- (2.1,-1.3) -- (0.25,-1.3) -- cycle;
+\node[text=black!75] at (-1.2,-1.62) {$H_{xy}$};
+\node[text=black!75] at (1.2,-1.62) {$H_{yz}$};
+
+% G
+\draw[dashed,figblue!60,thick] (-2.9,0.85) rectangle (2.9,1.75);
+\node[above left,figblue,font=\footnotesize] at (2.9,0.8) {$G$};
+\node[gv] (x) at (-2.0,1.3) {$x$};
+\node[gv] (y) at (0,1.3) {$y$};
+\node[gv] (z) at (2.0,1.3) {$z$};
+\draw[thick,figblue] (x) -- (y) -- (z);
+
+% gadget between x and y
+\draw[gadget] (-1.0,-0.55) ellipse (0.7 and 0.42);
+\fill[inner] (-1.3,-0.5) circle (1.4pt);
+\fill[inner] (-0.7,-0.45) circle (1.4pt);
+\fill[inner] (-1.05,-0.75) circle (1.4pt);
+\draw[link] (-1.3,-0.5) -- (-0.7,-0.45) -- (-1.05,-0.75) -- (-1.3,-0.5);
+\draw[link] (x) -- (-1.3,-0.5);
+\draw[link] (y) -- (-0.7,-0.45);
+
+% gadget between y and z
+\draw[gadget] (1.0,-0.55) ellipse (0.7 and 0.42);
+\fill[inner] (1.3,-0.5) circle (1.4pt);
+\fill[inner] (0.7,-0.45) circle (1.4pt);
+\fill[inner] (1.05,-0.75) circle (1.4pt);
+\draw[link] (1.3,-0.5) -- (0.7,-0.45) -- (1.05,-0.75) -- (1.3,-0.5);
+\draw[link] (z) -- (1.3,-0.5);
+\draw[link] (y) -- (0.7,-0.45);
+\end{scope}
+
+% ---------------- the selected graph around y ----------------
+\begin{scope}[shift={(9.2,0)}]
+% fitted egg-shaped enclosures for the remainders: wide around the
+% gadget, pinched near y, meeting only at y
+\draw[structure] plot [smooth cycle, tension=0.7] coordinates
+  {(0.21,1.70) (-0.13,1.73) (-0.40,1.51) (-0.84,0.96) (-1.36,0.33)
+   (-1.80,-0.25) (-1.92,-0.60) (-1.70,-0.94) (-1.24,-1.13) (-0.69,-1.11)
+   (-0.25,-0.89) (-0.08,-0.55) (0.13,0.28) (0.40,1.09) (0.43,1.43)};
+\draw[structure] plot [smooth cycle, tension=0.7] coordinates
+  {(-0.21,1.70) (0.13,1.73) (0.40,1.51) (0.84,0.96) (1.36,0.33)
+   (1.80,-0.25) (1.92,-0.60) (1.70,-0.94) (1.24,-1.13) (0.69,-1.11)
+   (0.25,-0.89) (0.08,-0.55) (-0.13,0.28) (-0.40,1.09) (-0.43,1.43)};
+\node[text=black!75] at (-1.5,-1.7) {$H_{xy}-x$};
+\node[text=black!75] at (1.5,-1.7) {$H_{yz}-z$};
+
+\node[ghost] (gx) at (-2.7,1.55) {$x$};
+\node[xv] (gy) at (0,1.3) {$y$};
+\node[ghost] (gz) at (2.7,1.55) {$z$};
+\node[above=-0.09cm of gx,font=\tiny,text=black!60] {$\notin S$};
+\node[above=-0.09cm of gz,font=\tiny,text=black!60] {$\notin S$};
+
+% gadget remainder attached only to y
+\draw[gadget] (-1.0,-0.55) ellipse (0.7 and 0.42);
+\fill[inner] (-1.3,-0.5) circle (1.4pt);
+\fill[inner] (-0.7,-0.45) circle (1.4pt);
+\fill[inner] (-1.05,-0.75) circle (1.4pt);
+\draw[link] (-1.3,-0.5) -- (-0.7,-0.45) -- (-1.05,-0.75) -- (-1.3,-0.5);
+\draw[link] (gy) -- (-0.7,-0.45);
+
+\draw[gadget] (1.0,-0.55) ellipse (0.7 and 0.42);
+\fill[inner] (1.3,-0.5) circle (1.4pt);
+\fill[inner] (0.7,-0.45) circle (1.4pt);
+\fill[inner] (1.05,-0.75) circle (1.4pt);
+\draw[link] (1.3,-0.5) -- (0.7,-0.45) -- (1.05,-0.75) -- (1.3,-0.5);
+\draw[link] (gy) -- (0.7,-0.45);
+
+\end{scope}
+\end{tikzpicture}
+\caption{Left: Construction of $G'$. A gadget is glued between the endpoints of every edge $\{x,y\} \in E$; the resulting structure, including $x$ and $y$, is denoted by $H_{xy}$. Right: $S$ constructed from an independent set; every gadget misses an endpoint, so every connected component is a 1-sum of smaller graphs, and no forbidden subgraph appears.}
+\label{fig:abstract}
+\end{figure}

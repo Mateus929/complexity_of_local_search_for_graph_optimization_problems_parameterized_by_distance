@@ -1,0 +1,34 @@
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}]
+% the tree T and its leaf v
+\begin{scope}
+\node[av] (u) at (0,0.9) {$u$};
+\node[pv,fill=figred!60] (v) at (-1.3,0) {$v$};
+\node[gv,minimum size=4.5mm] (w1) at (0,-0.2) {};
+\node[gv,minimum size=4.5mm] (w2) at (1.2,0) {};
+\node[gv,minimum size=4.5mm] (w3) at (1.2,-1.1) {};
+\draw[thick,dashed,figred] (u) -- (v);
+\draw[thick] (u) -- (w1) (u) -- (w2) (w2) -- (w3);
+\node[font=\footnotesize,align=center] at (0,-2.0) {the tree $T$; deleting the\\leaf $v$ yields $T'$};
+\end{scope}
+% the construction
+\begin{scope}[shift={(7.0,0.05)}]
+\draw[dashed,figblue!60,thick] (-2.9,0.55) rectangle (2.9,1.35);
+\node[above left,figblue,font=\footnotesize] at (2.9,0.5) {$G$};
+\node[gv] (cx) at (-2.0,0.95) {$x$};
+\node[gv] (cy) at (0,0.95) {$y$};
+\node[gv] (cz) at (2.0,0.95) {$z$};
+\draw[thick,figblue] (cx) -- (cy) -- (cz);
+\foreach \c/\dx in {cx/-2.0, cy/0, cz/2.0} {
+  \node[pv] (\c w1) at (\dx-0.55,-0.1) {};
+  \node[pv] (\c w2) at (\dx+0.55,-0.1) {};
+  \node[pv] (\c w3) at (\dx+0.55,-1.0) {};
+  \draw[thick,figred] (\c) -- (\c w1) (\c) -- (\c w2) (\c w2) -- (\c w3);
+}
+\node[font=\footnotesize,align=center] at (0,-2.0) {$G'$: a copy $T_x$ of $T'$ glued to\\every $x\in V$ at its main vertex};
+\end{scope}
+\end{tikzpicture}
+\caption{The reduction of Lemma~\ref{lem:tree-fsp-reduction}, shown for the minimal tree $T$ on the left and an \IS{} instance $G$ that is a path on three vertices. The promise set $\mathcal{P}$ consists of all gadget vertices (red). If $X$ is independent, every component of $G'[X \cup \mathcal{P}]$ is a tree with fewer edges than $T$; conversely, an edge $\{x,y\}$ inside $X$ recreates a copy of $T$ inside $T_x \cup \{y\}$, with $y$ playing the deleted leaf $v$.}
+\label{fig:tree-construction}
+\end{figure}

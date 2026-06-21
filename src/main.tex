@@ -1,0 +1,68 @@
+\documentclass[11pt,letterpaper]{article} 
+\usepackage[margin=1in]{geometry}
+\bibliographystyle{alpha}   
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{hyphenat}
+\usepackage[linktocpage=true,
+pagebackref=true,colorlinks,
+linkcolor=DarkRed,citecolor=ForestGreen,
+bookmarks,bookmarksopen,bookmarksnumbered]
+{hyperref}
+\usepackage[capitalise]{cleveref}
+
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning,arrows.meta}
+\definecolor{figblue}{RGB}{31,119,180}
+\definecolor{figred}{RGB}{214,39,40}
+\definecolor{figgreen}{RGB}{44,160,44}
+\definecolor{figpurple}{RGB}{148,103,189}
+\definecolor{figbrown}{RGB}{140,86,75}
+\definecolor{figorange}{RGB}{255,127,14}
+\tikzset{
+  gv/.style={circle,draw,thick,fill=figblue!40,inner sep=2pt,minimum size=5.5mm},
+  xv/.style={circle,draw,very thick,fill=figgreen!50,inner sep=2pt,minimum size=5.5mm},
+  pv/.style={circle,draw,thick,fill=figred!40,inner sep=2pt,minimum size=4.5mm},
+  av/.style={circle,draw,thick,fill=figpurple!40,inner sep=2pt,minimum size=5mm},
+  cenv/.style={circle,draw,thick,fill=figpurple!40,inner sep=2pt,minimum size=6mm},
+  reqv/.style={circle,draw,thick,fill=figorange!40,inner sep=1.5pt,minimum size=5mm},
+  termv/.style={rectangle,draw,thick,fill=figpurple!40,inner sep=3pt,minimum size=4.5mm},
+  markedv/.style={circle,draw,very thick,figorange,fill=figorange!30,inner sep=2pt,minimum size=5.5mm},
+  tv/.style={circle,draw,thick,double,double distance=1pt,fill=figpurple!30,inner sep=2pt,minimum size=5.5mm},
+  lv/.style={circle,draw,thick,fill=figorange!40,inner sep=2pt,minimum size=4.5mm},
+  hv/.style={circle,draw,thick,fill=figbrown!40,inner sep=2pt,minimum size=4.5mm},
+  stv/.style={circle,draw,very thick,double,double distance=1pt,fill=figgreen!50,inner sep=2pt,minimum size=5.5mm},
+  gadget/.style={draw=black!40,thin,fill=black!6},
+  ghost/.style={circle,draw=black!40,dashed,thin,fill=white,inner sep=2pt,minimum size=5.5mm},
+  inner/.style={fill=black!50},
+  link/.style={thin,black!50},
+  structure/.style={densely dotted,black!55,semithick},
+}
+
+
+
+\input{header}
+
+
+\title{Complexity of Local Search for Graph Optimization Problems Parameterized by Distance}
+
+\author{
+Mate Zhorzholiani \and Giorgi Nadareishvili
+}
+
+\date{
+Supervisor: George Osipov
+}
+
+\begin{document}
+
+% \date{}
+\maketitle
+
+\input{sections/introduction}
+\input{sections/hardness_multicut}
+\input{sections/hardness_fsp}
+
+\newpage
+\bibliography{reference}
+\end{document}
